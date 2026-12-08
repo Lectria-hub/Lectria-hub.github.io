@@ -15,6 +15,10 @@
     <p class="detail-lead">In UCL’s Network Physiology Lab, I analysed oxygen saturation (SpO₂) recordings from 500 patients with cirrhosis. I wanted to know whether the timing of fluctuations in saturation carried information about patient outcomes.</p>
     <div class="detail-layout">
       <div class="detail-story">
+        <section id="challenge">
+          <h2>The challenge</h2>
+          <p>Two patients can have the same average oxygen saturation even when one trace is steady and the other fluctuates. I wanted a measure that retained the order of the readings and could distinguish rapid fluctuations from patterns that persisted over longer intervals.</p>
+        </section>
         <section id="workflow">
           <h2>Measuring irregularity across time scales</h2>
           <p>I wrote a MATLAB workflow to extract SpO₂ from 20-minute recordings and calculate sample entropy, a measure of how predictable a signal is. I first analysed individual readings, then averaged neighbouring readings into progressively longer intervals and repeated the calculation. This gave each patient an entropy profile across five time scales.</p>

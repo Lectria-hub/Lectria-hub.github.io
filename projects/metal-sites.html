@@ -15,9 +15,13 @@
     <p class="detail-lead">At the Francis Crick Institute’s Crick Data Challenge, our team adapted AtomFlow, a generative model for ligand-binding proteins, to represent metal coordination. I prepared seven experimental structures for the team’s work on the model.</p>
     <div class="detail-layout">
       <div class="detail-story">
+        <section id="challenge">
+          <h2>The challenge</h2>
+          <p>A metal’s identity alone does not specify its geometry. A model of cisplatin, for example, needs to place four coordinating atoms in a plane around platinum. A tetrahedral placement would give the model the wrong angles even if it assigned the correct atoms to the site.</p>
+        </section>
         <section id="workflow">
           <h2>Reconstructing the metal site</h2>
-          <p>A metal’s identity alone does not specify its geometry. A model of cisplatin, for example, needs to place four coordinating atoms in a plane around platinum. For each of seven Protein Data Bank complexes, I matched the ligand to its Chemical Component Dictionary entry, checked its formal charges and annotated which atoms coordinated the metal.</p>
+          <p>For each of seven Protein Data Bank complexes, I matched the ligand to its Chemical Component Dictionary entry, checked its formal charges and annotated which atoms coordinated the metal.</p>
           <p>The haem site below illustrates why I used both records. The experimental coordinates locate the iron relative to the protein, while the dictionary describes the chemistry of the surrounding cofactor. I corrected ligand charge assignments during preparation so the model inputs retained both kinds of information.</p>
         </section>
         <figure class="project-result"><a href="../figures/haem-site.webp" aria-label="Open full-size project figure"><img src="../figures/haem-site.webp" alt="Haem cofactor and central iron in PDB 1CYO"></a><figcaption>Haem site from PDB 1CYO, one of the seven curated complexes. Gold sticks trace the cofactor around its central iron, shown as a sphere.</figcaption></figure>

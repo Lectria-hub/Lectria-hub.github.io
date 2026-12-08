@@ -10,26 +10,31 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="bar wrap"><a class="signature" href="../index.html#profile">Lectria Chen</a><a href="../index.html#research">← Research Projects</a></div></header>
   <main class="wrap detail" id="main">
-    <p class="meta">Virtual screening</p>
+    <p class="meta">Shanghai International Computational Biology Challenge</p>
     <h1>Virtual screening for HSV&#8209;1 DNA polymerase inhibitors</h1>
     <p class="detail-lead">During my internship at Shanghai CloudThera Bioscience, I helped select 100 compounds for a virtual screening challenge targeting HSV-1 DNA polymerase. The starting library contained roughly nine million compound records.</p>
     <div class="detail-layout">
       <div class="detail-story">
-        <section id="workflow">
-          <h2>Learning from docking results</h2>
-          <p>I trained five XGBoost models on docking-derived labels using molecular fingerprints and RDKit descriptors. I held out compounds by chemical scaffold to evaluate how well the models ranked unfamiliar chemical families. I used the models to score about 6.23 million records, then selected 200,000 candidates for docking by predicted score and scaffold diversity.</p>
-          <p>Among close chemical analogues, similar scores sometimes concealed quite different poses. I reviewed a shortlist of 1,600 compounds, comparing the predicted contacts, ligand efficiency and solubility alongside the docking ranks. That review produced the 100 compounds submitted to the challenge. Their ranks reflect computational predictions of how the molecules fit the target.</p>
+        <section id="challenge">
+          <h2>The challenge</h2>
+          <p>Two problems emerged when I inspected the molecules in the pocket. Closely related compounds could receive similar docking scores while making different contacts. In a parallel experiment with PocketXMol, some generated fragments grew into the pocket wall. The first problem affected which compounds I selected. The second led me to change where the model placed new fragments.</p>
         </section>
-        <section id="outcome">
-          <h2>Checking the geometry of generated molecules</h2>
-          <p>In parallel, I compared molecules generated as SMILES strings by REINVENT4 with structures generated in the binding pocket by PocketXMol. Some PocketXMol outputs overlapped the pocket wall. I used the pocket boundaries to adjust the centre used for generation and inspected the new poses for steric clashes. The structures below come from the challenge submission.</p>
+        <section id="pocketxmol-coordinates">
+          <h2>Setting the PocketXMol growth coordinates</h2>
+          <p>I compared REINVENT4, which generates molecules as SMILES strings, with PocketXMol, which grows fragments in three dimensions. To give PocketXMol a target for growth, I used SiteMap in Schrödinger Maestro to identify four boundary points around the binding pocket. I used the diagonals between opposing points to estimate the pocket centre and supplied its x, y and z coordinates to the generation workflow.</p>
+          <p>I inspected the new fragments in the pocket to see which direction they had grown and where they still overlapped the protein. I assessed minor overlaps for local adjustment and discarded or regenerated structures with severe clashes.</p>
+        </section>
+        <section id="workflow">
+          <h2>Selecting compounds for the challenge</h2>
+          <p>I trained five XGBoost models on docking-derived labels using molecular fingerprints and RDKit descriptors. I held out compounds by chemical scaffold to evaluate how well the models ranked unfamiliar chemical families. I used the models to score about 6.23 million records, then selected 200,000 candidates for docking by predicted score and scaffold diversity.</p>
+          <p>I reviewed a shortlist of 1,600 compounds, comparing the predicted contacts, ligand efficiency and solubility alongside the docking ranks. That review produced the 100 compounds submitted to the challenge. Their ranks reflect computational predictions of how the molecules fit the target.</p>
         </section>
         <figure class="project-result"><a href="../figures/screening-hits.webp" aria-label="Open full-size project figure"><img src="../figures/screening-hits.webp" alt="Structures of the top three compounds in the submitted shortlist"></a><figcaption>Chemical structures drawn from the SMILES records for the first three compounds submitted.</figcaption></figure>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
         <dl><dt>Project scope</dt><dd>1,600 shortlisted · 100 submitted</dd><dt>Research area</dt><dd>Small-molecule screening</dd></dl>
         
-        <ul class="detail-links"><li><a href="https://github.com/Lectria-hub/hsv-polymerase-screening">Screening code on GitHub ↗</a></li></ul>
+        <ul class="detail-links"><li><a href="#pocketxmol-coordinates">PocketXMol growth coordinates ↓</a></li><li><a href="https://github.com/Lectria-hub/hsv-polymerase-screening">Screening code on GitHub ↗</a></li></ul>
       </aside>
     </div>
   </main>

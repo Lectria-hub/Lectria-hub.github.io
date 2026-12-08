@@ -10,14 +10,17 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="bar wrap"><a class="signature" href="../index.html#profile">Lectria Chen</a><a href="../index.html#research">← Research Projects</a></div></header>
   <main class="wrap detail" id="main">
-    <p class="meta">Protein design</p>
+    <p class="meta">NK2R nanobody design competition · Angelpro collaboration</p>
     <h1>Structure-guided nanobody <span class="title-line">design for NK2R</span></h1>
     <p class="detail-lead">In a collaboration with Angelpro, I designed single-domain antibodies (VHHs) to engage the extracellular pocket of the neurokinin 2 receptor (NK2R). We wanted to identify candidates worth testing for receptor activation.</p>
     <div class="detail-layout">
       <div class="detail-story">
+        <section id="challenge">
+          <h2>The challenge</h2>
+          <p>My starting design, M2, placed one antibody loop in the extracellular pocket and the rest of the nanobody above the membrane. Our team explored variants around that pose. Across more than 30 design rounds, I compared 176 candidates. The competition used buried surface area for ranking. When I inspected the highest-scoring poses, some of the largest interfaces came from nanobodies that wrapped around the receptor into space normally occupied by membrane lipids.</p>
+        </section>
         <section id="workflow">
-          <h2>Choosing an accessible binding pose</h2>
-          <p>My starting design, M2, placed one antibody loop in the extracellular pocket and the rest of the nanobody above the membrane. Our team explored variants around that pose. Across more than 30 rounds of design, I compared 176 distinct candidates. When I ranked designs by buried surface area, some of the largest interfaces came from nanobodies that wrapped around the receptor into space normally occupied by membrane lipids.</p>
+          <h2>Checking the pose against the receptor and membrane</h2>
           <p>I aligned predictions from AlphaFold 3, Boltz-2 and RoseTTAFold3 on NK2R to see whether the same loop reached the same pocket. I repeated predictions with different random seeds and sequence alignments, then examined the receptor with modelled surface glycans and in its Gαq-bound conformation. Some poses that persisted across predictions were still physically blocked in those models.</p>
         </section>
         <figure class="project-result"><a href="../figures/nk2r-design.webp" aria-label="Open full-size project figure"><img src="../figures/nk2r-design.webp" alt="Predicted NK2R–nanobody complex"></a><figcaption>AlphaFold 3 model of design R27_09 (seed 1901). The designed nanobody is shown in plum and NK2R in blue-grey. The view shows the two proteins at the predicted interface.</figcaption></figure>
