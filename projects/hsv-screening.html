@@ -12,22 +12,22 @@
   <main class="wrap detail" id="main">
     <p class="meta">Virtual screening</p>
     <h1>Virtual screening for HSV&#8209;1 DNA polymerase inhibitors</h1>
-    <p class="detail-lead">Selected 100 compounds for a virtual screening challenge targeting HSV-1 DNA polymerase. The search began with about nine million compound records.</p>
+    <p class="detail-lead">During my internship at Shanghai CloudThera Bioscience, I helped select 100 compounds for a virtual screening challenge targeting HSV-1 DNA polymerase. The starting library contained roughly nine million compound records.</p>
     <div class="detail-layout">
       <div class="detail-story">
         <section id="workflow">
-          <h2>Workflow</h2>
-          <p>I standardised the structures and removed duplicate records. I searched the library by chemical fragment, by the central scaffold of a molecule and by overall structural similarity.</p>
-          <p>I trained five XGBoost models to score candidates using molecular fingerprints and chemical properties. For the shortlist, I also examined docking poses across six polymerase structures. This let me compare where each molecule was predicted to sit.</p>
+          <h2>Learning from docking results</h2>
+          <p>I trained five XGBoost models on docking-derived labels using molecular fingerprints and RDKit descriptors. I held out compounds by chemical scaffold to evaluate how well the models ranked unfamiliar chemical families. I used the models to score about 6.23 million records, then selected 200,000 candidates for docking by predicted score and scaffold diversity.</p>
+          <p>Among close chemical analogues, similar scores sometimes concealed quite different poses. I reviewed a shortlist of 1,600 compounds, comparing the predicted contacts, ligand efficiency and solubility alongside the docking ranks. That review produced the 100 compounds submitted to the challenge. Their ranks reflect computational predictions of how the molecules fit the target.</p>
         </section>
         <section id="outcome">
-          <h2>Outcome</h2>
-          <p>The final submission contained 100 compounds drawn from a shortlist of 1,600. The figure below shows the first three entries. Their order reflects the computational ranking.</p>
+          <h2>Checking the geometry of generated molecules</h2>
+          <p>In parallel, I compared molecules generated as SMILES strings by REINVENT4 with structures generated in the binding pocket by PocketXMol. Some PocketXMol outputs overlapped the pocket wall. I used the pocket boundaries to adjust the centre used for generation and inspected the new poses for steric clashes. The structures below come from the challenge submission.</p>
         </section>
         <figure class="project-result"><a href="../figures/screening-hits.webp" aria-label="Open full-size project figure"><img src="../figures/screening-hits.webp" alt="Structures of the top three compounds in the submitted shortlist"></a><figcaption>Chemical structures drawn from the SMILES records for the first three compounds submitted.</figcaption></figure>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
-        <dl><dt>Project scope</dt><dd>100 submitted candidates</dd><dt>Research area</dt><dd>Small-molecule screening</dd></dl>
+        <dl><dt>Project scope</dt><dd>1,600 shortlisted · 100 submitted</dd><dt>Research area</dt><dd>Small-molecule screening</dd></dl>
         
         <ul class="detail-links"><li><a href="https://github.com/Lectria-hub/hsv-polymerase-screening">Screening code on GitHub ↗</a></li></ul>
       </aside>

@@ -12,22 +12,22 @@
   <main class="wrap detail" id="main">
     <p class="meta">UCL Network Physiology Lab</p>
     <h1>Multiscale oxygen saturation entropy in cirrhosis</h1>
-    <p class="detail-lead">Studied 20-minute oxygen saturation recordings from ICU patients with cirrhosis. The aim was to see whether patterns in the signal carried information about prognosis.</p>
+    <p class="detail-lead">In UCL’s Network Physiology Lab, I analysed oxygen saturation (SpO₂) recordings from 500 patients with cirrhosis. I wanted to know whether the timing of fluctuations in saturation carried information about patient outcomes.</p>
     <div class="detail-layout">
       <div class="detail-story">
         <section id="workflow">
-          <h2>Workflow</h2>
-          <p>I wrote a MATLAB workflow to extract oxygen saturation from each recording. For each patient, I calculated sample entropy, a measure of how irregular the signal is. I first used individual readings. I then averaged neighbouring readings in groups and repeated the calculation at progressively coarser scales.</p>
-          <p>This gave each patient five entropy values. I used regression and ROC analysis in SPSS and Stata to study their relationship with patient outcomes. I also examined heart rate and respiration alongside oxygen saturation.</p>
+          <h2>Measuring irregularity across time scales</h2>
+          <p>I wrote a MATLAB workflow to extract SpO₂ from 20-minute recordings and calculate sample entropy, a measure of how predictable a signal is. I first analysed individual readings, then averaged neighbouring readings into progressively longer intervals and repeated the calculation. This gave each patient an entropy profile across five time scales.</p>
+          <p>I used regression and receiver operating characteristic (ROC) analysis in SPSS and Stata to examine the relationship with outcomes. I also evaluated models that included heart rate and respiration, and compared prognostic performance across the cirrhosis and sepsis cohorts.</p>
         </section>
         <section id="outcome">
-          <h2>Outcome</h2>
-          <p>The cirrhosis project covered 200 patients. The figure below shows five-scale profiles for 169 of them. Each line follows one patient, so the variation between patients is visible at every scale. I also compared the prognostic measures across the cirrhosis and sepsis cohorts.</p>
+          <h2>Group differences and individual profiles</h2>
+          <p>In a separate comparison with healthy controls, patients with cirrhosis showed a statistically significant difference in SpO₂ entropy. The figure below shows how widely individual profiles varied within the cirrhosis cohort, using the 169 patients represented in the plot.</p>
         </section>
         <figure class="project-result"><a href="../figures/entropy-scales.webp?v=white" aria-label="Open full-size project figure"><img src="../figures/entropy-scales.webp?v=white" alt="Patient-level oxygen saturation entropy across five time scales"></a><figcaption>Multiscale sample entropy from 20-minute recordings in 169 patients with cirrhosis. Each line represents one patient.</figcaption></figure>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
-        <dl><dt>Project scope</dt><dd>200 patients with cirrhosis</dd><dt>Research area</dt><dd>Physiological time-series analysis</dd></dl>
+        <dl><dt>Project scope</dt><dd>500 patients with cirrhosis · 169 shown in figure</dd><dt>Research area</dt><dd>Physiological time-series analysis</dd></dl>
         
         <ul class="detail-links"><li><a href="https://github.com/Lectria-hub/network-physiology-summer-project">Analysis code on GitHub ↗</a></li><li><a href="../spo2-journal-club.pdf">Related journal club on sepsis (PDF) ↗</a></li></ul>
       </aside>

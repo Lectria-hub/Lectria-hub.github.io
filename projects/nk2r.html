@@ -12,18 +12,18 @@
   <main class="wrap detail" id="main">
     <p class="meta">Protein design</p>
     <h1>Structure-guided nanobody <span class="title-line">design for NK2R</span></h1>
-    <p class="detail-lead">I design nanobodies for NK2R, a receptor on the cell surface. The question was which designs to take forward for experimental testing.</p>
+    <p class="detail-lead">In a collaboration with Angelpro, I designed single-domain antibodies (VHHs) to engage the extracellular pocket of the neurokinin 2 receptor (NK2R). We wanted to identify candidates worth testing for receptor activation.</p>
     <div class="detail-layout">
       <div class="detail-story">
         <section id="workflow">
-          <h2>Workflow</h2>
-          <p>My starting point was M2, a nanobody I designed for NK2R. Our team made variants by changing the loops that face the receptor. For each candidate, I compared models of the nanobody and NK2R together.</p>
-          <p>I aligned the models on the receptor. This gave them a common frame of reference. I could then see where each model placed the nanobody and which parts of NK2R its loops could reach.</p>
+          <h2>Choosing an accessible binding pose</h2>
+          <p>My starting design, M2, placed one antibody loop in the extracellular pocket and the rest of the nanobody above the membrane. Our team explored variants around that pose. Across more than 30 rounds of design, I compared 176 distinct candidates. When I ranked designs by buried surface area, some of the largest interfaces came from nanobodies that wrapped around the receptor into space normally occupied by membrane lipids.</p>
+          <p>I aligned predictions from AlphaFold 3, Boltz-2 and RoseTTAFold3 on NK2R to see whether the same loop reached the same pocket. I repeated predictions with different random seeds and sequence alignments, then examined the receptor with modelled surface glycans and in its Gαq-bound conformation. Some poses that persisted across predictions were still physically blocked in those models.</p>
         </section>
         <figure class="project-result"><a href="../figures/nk2r-design.webp" aria-label="Open full-size project figure"><img src="../figures/nk2r-design.webp" alt="Predicted NK2R–nanobody complex"></a><figcaption>AlphaFold 3 model of design R27_09 (seed 1901). The designed nanobody is shown in plum and NK2R in blue-grey. The view shows the two proteins at the predicted interface.</figcaption></figure>
         <section id="outcome">
-          <h2>Outcome</h2>
-          <p>All of our NK2R candidates shortlisted for experimental testing came from the M2 design. The figure below shows the parent nanobody from which the team developed those variants.</p>
+          <h2>Candidates selected for testing</h2>
+          <p>Five of the ten candidates I submitted were selected for experimental testing. Their predicted VHH–receptor interface confidence scores (ipTM) ranged from 0.78 to 0.81. Binding and receptor activation remain open experimental questions. The figure below shows the M2 parent design used to develop variants.</p>
         </section>
         <figure class="project-result" id="m2-parent">
           <a href="../figures/nk2r-m2-parent.png" aria-label="Open the full-size M2 parent design figure"><img src="../figures/nk2r-m2-parent.png" alt="Predicted M2 nanobody pose in blue against NK2R in grey, with the CDR3 loop highlighted in orange."></a>
@@ -31,7 +31,7 @@
         </figure>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
-        <dl><dt>Project scope</dt><dd>Nanobody candidates</dd><dt>Research area</dt><dd>Predicted receptor interfaces</dd></dl>
+        <dl><dt>Project scope</dt><dd>10 submitted · 5 selected for testing</dd><dt>Research area</dt><dd>Predicted receptor interfaces</dd></dl>
 
         <ul class="detail-links"><li><a href="https://www.rcsb.org/structure/7XWO">Experimental reference structure · PDB 7XWO ↗</a></li></ul>
       </aside>

@@ -12,17 +12,17 @@
   <main class="wrap detail" id="main">
     <p class="meta">BSc final-year project</p>
     <h1>Complement target prioritisation in rare kidney disease</h1>
-    <p class="detail-lead">My BSc dissertation asked which complement proteins offered the strongest starting points for small-molecule discovery in two rare kidney diseases.</p>
+    <p class="detail-lead">My UCL BSc dissertation asked which complement proteins offered the strongest starting points for small-molecule discovery in atypical haemolytic uraemic syndrome and C3 glomerulopathy. Both diseases involve dysregulation of the complement system.</p>
     <div class="detail-layout">
       <div class="detail-story">
         <section id="workflow">
-          <h2>Workflow</h2>
-          <p>I started with ten genes linked to atypical haemolytic uraemic syndrome or C3 glomerulopathy. I used Python to link the disease records to information about each protein and its known ligands. I then took five complement proteins forward for closer comparison.</p>
-          <p>For each protein, I asked two questions. Had a small molecule shown activity in an assay? Was there a structure showing where it bound? I compared the reported measurements, the chemical structures of the ligands and the pockets they occupied.</p>
+          <h2>Comparing five complement proteins</h2>
+          <p>I began with ten disease-associated genes. To decide which targets a small molecule might reach, I examined C3, C5 and complement factors B, D and H in detail. For each, I compared ligand-bound structures, quantitative bioactivity measurements and the types of drugs that had reached development.</p>
+          <p>I used Python to connect protein, structure and assay records, and RDKit to group ligands by chemical scaffold. For factor D, for example, I could compare reported activity with a structure showing exactly where a ligand bound. For other targets, the strongest therapeutic evidence came from an antibody or peptide, which answered a different question about the protein.</p>
         </section>
         <section id="outcome">
-          <h2>Outcome</h2>
-          <p>Factors D and B ranked highest for small-molecule discovery. For factor D, one part of the case was particularly clear. The structure below shows the ligand J6T in a defined pocket. The dissertation sets out the evidence for all five proteins.</p>
+          <h2>Why factors D and B ranked highest</h2>
+          <p>Factors D and B had the strongest combined evidence. Both had resolved small-molecule binding sites, quantitative activity data and small molecules already in development or clinical use. C3 and C5 had substantial therapeutic precedent, chiefly from larger molecules. Factor H had the sparsest evidence across the three criteria. The ranking identified D and B as priorities for comparing individual compounds.</p>
         </section>
         <figure class="project-result"><a href="../figures/factor-d.webp" aria-label="Open full-size project figure"><img src="../figures/factor-d.webp" alt="J6T in the S1 pocket of complement factor D"></a><figcaption>Complement factor D with J6T bound in the S1 pocket (PDB 6QMR).</figcaption></figure>
       </div>
