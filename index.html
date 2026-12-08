@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f7fc">
   <meta name="description" content="Yanbing (Lectria) Chen, MRes student in Drug Design at UCL. Research interests include machine learning for protein design and structure prediction for nanobody–receptor complexes.">
   <title>Yanbing (Lectria) Chen · Research</title>
-  <link rel="stylesheet" href="style.css?v=research-figures-1">
+  <link rel="stylesheet" href="style.css?v=research-index-3">
   <script defer src="navigation.js"></script>
 </head>
 <body id="top">
@@ -14,7 +14,7 @@
   <header>
     <div class="bar wrap">
       <a class="signature" href="#top">Lectria Chen</a>
-      <nav class="section-nav" aria-label="Main navigation"><a href="#profile">Profile</a><a href="#education">Education</a><a href="#research">Research Projects</a><a href="#challenges">Challenges</a><a href="#skills">Skills</a><a href="#writing">Writing Samples</a><a href="#presentations">Presentations</a><a href="#contact">Contact</a></nav>
+      <nav class="section-nav" aria-label="Main navigation"><a href="#profile">Profile</a><a href="#research">Research Projects</a><a href="#challenges">Challenges</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#writing">Writing Samples</a><a href="#presentations">Presentations</a><a href="#contact">Contact</a></nav>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -25,12 +25,87 @@
         <p class="alias">Lectria <span aria-hidden="true">/</span> <span lang="zh">陈彦冰</span></p>
         <p class="lead">I’m an MRes student in Drug Design at UCL. My research focuses on machine learning for protein design.</p>
         <p>In one project, I designed nanobodies for the neurokinin 2 receptor. To choose candidates for further study, I compared structure predictions across models, looking for agreement on both the binding site and the orientation of each nanobody.</p>
+        <div class="research-actions">
+          <a class="primary-action" href="#research">Explore research <span aria-hidden="true">↓</span></a>
+          <a class="text-action" href="#challenges">Design challenges <span aria-hidden="true">↓</span></a>
+        </div>
         <div class="links"><a href="https://github.com/Lectria-hub">GitHub ↗</a><a href="https://www.linkedin.com/in/yanbing-chen-210b922b4/">LinkedIn ↗</a></div>
       </div>
       <figure>
         <div class="plate"><img src="nk2r.jpg" alt="Ribbon representation of the neurokinin 2 receptor complex bound to neurokinin A."></div>
         <figcaption><span>Neurokinin 2 receptor complex</span><a href="https://www.rcsb.org/structure/7XWO">RCSB PDB · 7XWO ↗</a></figcaption>
       </figure>
+    </section>
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research Projects</h2>
+      <div class="research-index">
+        <article class="research-row">
+          <div class="research-thumb"><img loading="lazy" src="figures/nk2r-design.webp" alt="Predicted NK2R–nanobody complex"></div>
+          <div class="research-name">
+            <p class="meta">Protein design</p>
+            <h3><a class="research-title-link" href="projects/nk2r.html?v=research-index-3">NK2R nanobody design&nbsp;<span aria-hidden="true">→</span></a></h3>
+          </div>
+          <div class="research-copy">
+            <p>Compared predicted NK2R nanobody poses against the receptor, membrane and surface glycans. Five of my ten submissions were selected for experimental testing.</p>
+          </div>
+        </article>
+        <article class="research-row">
+          <div class="research-thumb"><img loading="lazy" src="figures/haem-site.webp" alt="Iron in the haem cofactor of a protein structure"></div>
+          <div class="research-name">
+            <p class="meta">Structure curation</p>
+            <h3><a class="research-title-link" href="projects/metal-sites.html?v=research-index-3">Metal–protein complex curation for AtomFlow&nbsp;<span aria-hidden="true">→</span></a></h3>
+          </div>
+          <div class="research-copy">
+            <p>Prepared seven metal-containing protein structures and helped the Crick Data Challenge team adapt AtomFlow to read the chemical and structural inputs for training.</p>
+          </div>
+        </article>
+        <article class="research-row">
+          <div class="research-thumb"><img loading="lazy" src="figures/screening-hits.webp" alt="Three chemical structures from the submitted shortlist"></div>
+          <div class="research-name">
+            <p class="meta">Shanghai International Computational Biology Challenge</p>
+            <h3><a class="research-title-link" href="projects/hsv-screening.html?v=research-index-3">Virtual screening for HSV-1 DNA polymerase inhibitors&nbsp;<span aria-hidden="true">→</span></a></h3>
+          </div>
+          <div class="research-copy">
+            <p>Selected 100 compounds from a shortlist of 1,600. In a parallel design experiment, I used four SiteMap boundary points to set PocketXMol’s fragment-growth coordinates.</p>
+            <div class="research-links"><a href="projects/hsv-screening.html?v=research-index-3#pocketxmol-coordinates">How I set the PocketXMol coordinates →</a> <a href="https://github.com/Lectria-hub/hsv-polymerase-screening">Screening code ↗</a></div>
+          </div>
+        </article>
+        <article class="research-row">
+          <div class="research-thumb"><img loading="lazy" src="figures/factor-d.webp" alt="A ligand in the binding pocket of complement factor D"></div>
+          <div class="research-name">
+            <p class="meta">Target prioritisation</p>
+            <h3><a class="research-title-link" href="projects/kidney-targets.html?v=research-index-3">Complement target prioritisation in rare kidney disease&nbsp;<span aria-hidden="true">→</span></a></h3>
+          </div>
+          <div class="research-copy">
+            <p>Ranked five complement proteins for small-molecule discovery in two rare kidney diseases. Factors D and B had the strongest structural, bioactivity and therapeutic evidence.</p>
+            <div class="research-links"><a href="bsc-dissertation.pdf">Dissertation (PDF) ↗</a></div>
+          </div>
+        </article>
+        <article class="research-row">
+          <div class="research-thumb"><img loading="lazy" src="figures/entropy-scales.webp" alt="Patient oxygen saturation entropy profiles across five time scales"></div>
+          <div class="research-name">
+            <p class="meta">Clinical data</p>
+            <h3><a class="research-title-link" href="projects/blood-oxygen.html?v=research-index-3">Multiscale oxygen saturation entropy in cirrhosis&nbsp;<span aria-hidden="true">→</span></a></h3>
+          </div>
+          <div class="research-copy">
+            <p>Analysed SpO₂ recordings from 500 patients with cirrhosis and examined whether fluctuations across five time scales carried information about prognosis.</p>
+            <div class="research-links"><a href="https://github.com/Lectria-hub/network-physiology-summer-project">Analysis code ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="challenges" aria-labelledby="challenges-title">
+      <h2 id="challenges-title">Protein Design Challenges</h2>
+      <div class="challenge-list">
+        <article id="anthropic-adaptyv">
+          <h3>Anthropic and Adaptyv Protein Design Challenge</h3>
+          <p>I worked on GLP-1R, the transferrin receptor (TfR1) and a KRAS G12D peptide–MHC complex. For TfR1, modelling the full receptor dimer revealed clashes in poses that looked accessible on a single subunit. For the KRAS target, I compared predictions for the mutant and wild-type peptides to assess whether the models consistently favoured the mutant.</p>
+        </article>
+        <article id="changjiang-cup">
+          <h3>Changjiang Cup</h3>
+          <p>I compared antibody candidates for targets including GLP-1R and TNFα. For TNFα, I evaluated the designs against the full trimer. I then compared parent designs and sequence variants across fresh prediction runs to see whether improvements in interface scores held up.</p>
+        </article>
+      </div>
     </section>
     <section class="section" id="education" aria-labelledby="edu-title">
       <h2 id="edu-title">Education</h2>
@@ -59,54 +134,6 @@
             <li>Statistics for Medical Scientists</li>
           </ul>
           <a class="dissertation-button" href="bsc-dissertation.pdf">Read my dissertation <small>PDF ↗</small></a>
-        </article>
-      </div>
-    </section>
-    <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research Projects</h2>
-      <div class="projects">
-        <article class="project receptor">
-          <p class="meta">Protein design</p>
-          <h3><a class="project-open" href="projects/nk2r.html?v=challenge-details-2">NK2R nanobody design <span aria-hidden="true">→</span></a></h3>
-          <p>Compared predicted NK2R nanobody poses against the receptor, membrane and surface glycans. Five of my ten submissions were selected for experimental testing.</p>
-
-        </article>
-        <article class="project metals">
-          <p class="meta">Structure curation</p>
-          <h3><a class="project-open" href="projects/metal-sites.html?v=challenge-details-2">Metal–protein complex curation for AtomFlow <span aria-hidden="true">→</span></a></h3>
-          <p>Prepared seven metal-containing protein structures and helped the Crick Data Challenge team adapt AtomFlow to read the chemical and structural inputs for training.</p>
-        </article>
-        <article class="project compounds">
-          <p class="meta">Shanghai International Computational Biology Challenge</p>
-          <h3><a class="project-open" href="projects/hsv-screening.html?v=challenge-details-2">Virtual screening for HSV-1 DNA polymerase inhibitors <span aria-hidden="true">→</span></a></h3>
-          <p>Selected 100 compounds from a shortlist of 1,600. In a parallel design experiment, I used four SiteMap boundary points to set PocketXMol’s fragment-growth coordinates.</p>
-          <a href="projects/hsv-screening.html?v=challenge-details-2#pocketxmol-coordinates">How I set the PocketXMol coordinates →</a>
-          <a href="https://github.com/Lectria-hub/hsv-polymerase-screening">Screening code ↗</a>
-        </article>
-        <article class="project kidney">
-          <p class="meta">Target prioritisation</p>
-          <h3><a class="project-open" href="projects/kidney-targets.html?v=challenge-details-2">Complement target prioritisation in rare kidney disease <span aria-hidden="true">→</span></a></h3>
-          <p>Ranked five complement proteins for small-molecule discovery in two rare kidney diseases. Factors D and B had the strongest structural, bioactivity and therapeutic evidence.</p>
-          <a class="dissertation-button" href="bsc-dissertation.pdf">Read my dissertation <small>PDF ↗</small></a>
-        </article>
-        <article class="project signals">
-          <p class="meta">Clinical data</p>
-          <h3><a class="project-open" href="projects/blood-oxygen.html?v=challenge-details-2">Multiscale oxygen saturation entropy in cirrhosis <span aria-hidden="true">→</span></a></h3>
-          <p>Analysed SpO₂ recordings from 500 patients with cirrhosis and examined whether fluctuations across five time scales carried information about prognosis.</p>
-          <a href="https://github.com/Lectria-hub/network-physiology-summer-project">Analysis code ↗</a>
-        </article>
-      </div>
-    </section>
-    <section class="section" id="challenges" aria-labelledby="challenges-title">
-      <h2 id="challenges-title">Protein Design Challenges</h2>
-      <div class="skill-grid">
-        <article class="skill-card" id="anthropic-adaptyv">
-          <h3>Anthropic and Adaptyv Protein Design Challenge</h3>
-          <p>I worked on GLP-1R, the transferrin receptor (TfR1) and a KRAS G12D peptide–MHC complex. For TfR1, modelling the full receptor dimer revealed clashes in poses that looked accessible on a single subunit. For the KRAS target, I compared predictions for the mutant and wild-type peptides to assess whether the models consistently favoured the mutant.</p>
-        </article>
-        <article class="skill-card" id="changjiang-cup">
-          <h3>Changjiang Cup</h3>
-          <p>I compared antibody candidates for targets including GLP-1R and TNFα. For TNFα, I evaluated the designs against the full trimer. I then compared parent designs and sequence variants across fresh prediction runs to see whether improvements in interface scores held up.</p>
         </article>
       </div>
     </section>
