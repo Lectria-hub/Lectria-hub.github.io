@@ -275,6 +275,8 @@ article a.dissertation-button:hover { background: var(--accent-hover); color: #f
 .challenge-list p { max-width: 56ch; }
 .method-nav { gap: .2rem 1.3rem; margin-top: 1.25rem; }
 .method-nav + .detail-layout { margin-top: 1.2rem; }
+.detail-story .project-finding { border-inline-start: 3px solid var(--accent); padding-inline-start: 1rem; }
+.project-finding ~ .project-result { margin-top: 1.25rem; }
 .detail-story section:target { border-left: 3px solid var(--accent); padding-left: 1rem; }
 @media (max-width: 740px) {
   .research-row { grid-template-columns: 5.25rem minmax(0, 1fr); gap: .75rem 1.15rem; }

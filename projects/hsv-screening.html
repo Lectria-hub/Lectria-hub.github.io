@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual screening for HSV-1 DNA polymerase inhibitors · Yanbing Chen</title>
   <meta name="description" content="Screened small molecules for the Shanghai International Computational Biology Challenge and assembled a chemically diverse shortlist of putative HSV-1 DNA polymerase inhibitors.">
-  <link rel="stylesheet" href="../style.css?v=spo2-olive-1">
+  <link rel="stylesheet" href="../style.css?v=screening-findings-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,24 +18,24 @@
       <li>RDKit</li>
       <li>XGBoost</li>
       <li>Scaffold analysis</li>
+      <li>Schrödinger Maestro</li>
+      <li>REINVENT4</li>
+      <li>PocketXMol</li>
     </ul>
     <div class="detail-layout">
       <div class="detail-story">
-        <section id="challenge">
-          <h2>The challenge</h2>
-          <p>I had to choose 100 compounds from a shortlist of 1,600. Compounds with similar scaffolds often had nearly identical docking scores, even when their predicted contacts differed. I had trained the models on docking results, so their rankings reflected the same uncertainty. To decide which compounds to put forward, I inspected the predicted contacts and weighed ligand efficiency and solubility alongside the score. That helped me choose candidates from different chemical families.</p>
+        <section aria-labelledby="workflow">
+          <h2 id="workflow">Virtual screening</h2>
+          <p class="project-finding">Two molecules could earn almost identical docking scores yet sit differently in the binding pocket. I worked with medicinal chemists to label the contacts each molecule made in its predicted pose, then trained five XGBoost models to predict docking scores and selected contacts.</p>
+          <p>I represented each molecule with a fingerprint and RDKit descriptors. To test whether the models could rank unfamiliar chemical families, I held out whole families that shared a core structure. I scored 6.23 million compound records and chose 200,000 for docking, balancing predicted scores with chemical diversity.</p>
+          <p>For the final selection, I reviewed the predicted contacts, ligand efficiency and solubility of 1,600 shortlisted compounds. I selected 100 for submission to the competition.</p>
+          <figure class="project-result"><a href="../figures/screening-hits.webp" aria-label="Open full-size project figure"><img src="../figures/screening-hits.webp" alt="Chemical structures of the first three compounds in the submitted shortlist"></a><figcaption>Three of the 100 compounds I selected for submission.</figcaption></figure>
         </section>
-        <section id="pocketxmol-coordinates">
-          <h2>Setting the PocketXMol growth coordinates</h2>
-          <p>I compared REINVENT4, which generates molecules as SMILES strings, with PocketXMol, which grows fragments in three dimensions. To give PocketXMol a target for growth, I used SiteMap in Schrödinger Maestro to identify four boundary points around the binding pocket. I used the diagonals between opposing points to estimate the pocket centre and supplied its x, y and z coordinates to the generation workflow.</p>
-          <p>I inspected the new fragments in the pocket to see which direction they had grown and where they still overlapped the protein. I assessed minor overlaps for local adjustment and discarded or regenerated structures with severe clashes.</p>
+        <section aria-labelledby="pocketxmol-coordinates">
+          <h2 id="pocketxmol-coordinates">De novo molecule generation</h2>
+          <p>I compared REINVENT4, which represents molecules as SMILES strings, with PocketXMol, which grows fragments inside a three-dimensional binding pocket. When I inspected the PocketXMol structures, I found that fragments often extended into space already occupied by the protein.</p>
+          <p class="project-finding">I used SiteMap in Schrödinger Maestro to identify four points on the pocket boundary. I estimated the pocket centre from the diagonals between opposite points and used that centre to reset the fragment-growth coordinates in PocketXMol. When I inspected the resulting batch, roughly 80% of the generated molecules were free of major steric clashes.</p>
         </section>
-        <section id="workflow">
-          <h2>Selecting compounds for the challenge</h2>
-          <p>I trained five XGBoost models on docking-derived labels using molecular fingerprints and RDKit descriptors. I held out compounds by chemical scaffold to evaluate how well the models ranked unfamiliar chemical families. I used the models to score about 6.23 million records, then selected 200,000 candidates for docking by predicted score and scaffold diversity.</p>
-          <p>I reviewed a shortlist of 1,600 compounds, comparing the predicted contacts, ligand efficiency and solubility alongside the docking ranks. I selected 100 compounds for submission to the challenge. Their ranks reflect computational predictions of how the molecules fit the target.</p>
-        </section>
-        <figure class="project-result"><a href="../figures/screening-hits.webp" aria-label="Open full-size project figure"><img src="../figures/screening-hits.webp" alt="Structures of the top three compounds in the submitted shortlist"></a><figcaption>Chemical structures drawn from the SMILES records for the first three compounds submitted.</figcaption></figure>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
         <dl><dt>Project scope</dt><dd>1,600 shortlisted · 100 submitted</dd><dt>Research area</dt><dd>Small-molecule screening</dd></dl>
