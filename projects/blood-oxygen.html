@@ -12,7 +12,7 @@
   <main class="wrap detail" id="main">
     <p class="meta">UCL Network Physiology Lab</p>
     <h1>Multiscale oxygen saturation entropy in cirrhosis</h1>
-    <p class="detail-lead">In UCL’s Network Physiology Lab, I analysed oxygen saturation (SpO₂) recordings from 500 patients with cirrhosis. I wanted to know whether the timing of fluctuations in saturation carried information about patient outcomes.</p>
+    <p class="detail-lead">In UCL’s Network Physiology Lab, I analysed oxygen saturation (SpO₂) recordings from 500 patients with cirrhosis. SpO₂ entropy differed significantly between patients with cirrhosis and healthy controls. I also found a significant difference between the cirrhosis and sepsis cohorts in how well the model predicted outcomes. These findings led me to ask whether entropy could improve risk estimates within each patient group.</p>
     <ul class="project-skills" aria-label="Skills used in this project">
       <li>MATLAB signal processing</li>
       <li>Multiscale entropy analysis</li>
@@ -21,10 +21,10 @@
     </ul>
     <div class="detail-layout">
       <div class="detail-story">
-        <section id="outcome">
-          <h2>Results</h2>
-          <p>SpO₂ entropy differed significantly between patients with cirrhosis and healthy controls. The timing of oxygen fluctuations captured a difference between the groups that a single saturation reading cannot describe.</p>
-          <p>I also found a significant difference in prognostic model performance between the cirrhosis and sepsis cohorts. This raised a practical question for bedside monitoring. Would a model developed in one group give reliable risk estimates in the other?</p>
+        <section id="next-questions">
+          <h2>What I would test next</h2>
+          <p>I would test whether entropy adds prognostic information beyond mean SpO₂, heart rate and respiratory rate. In an independent cohort, I would compare the same model with and without entropy, then check how closely predicted risks matched observed outcomes in cirrhosis and sepsis separately.</p>
+          <p>If entropy improves those predictions, a prospective study could test whether changes in a patient’s pulse oximetry trace help identify deterioration while their average saturation is still stable. That would give clinicians a reason to examine the pattern of a routine bedside signal alongside its average value.</p>
         </section>
         <section id="workflow">
           <h2>Measuring irregularity across time scales</h2>
@@ -32,10 +32,10 @@
           <p>I used regression and receiver operating characteristic (ROC) analysis in SPSS and Stata to examine the relationship with outcomes. I also evaluated models that included heart rate and respiration, and compared prognostic performance across the cirrhosis and sepsis cohorts.</p>
         </section>
         <figure class="project-result"><a href="../figures/entropy-scales.webp?v=olive-1" aria-label="Open full-size project figure"><img src="../figures/entropy-scales.webp?v=olive-1" alt="Individual entropy profiles across five time scales. Some stay near zero while others rise at longer scales."></a><figcaption>Each line follows one of 169 patients with cirrhosis across five time scales, all calculated from the same 20-minute recording for that patient.</figcaption></figure>
-        <section id="next-questions">
-          <h2>What I would test next</h2>
-          <p>I would test whether entropy adds prognostic information beyond mean SpO₂, heart rate and respiratory rate. In an independent cohort, I would compare the same model with and without entropy, then check how closely predicted risks matched observed outcomes in cirrhosis and sepsis separately.</p>
-          <p>If entropy improves those predictions, a prospective study could test whether changes in a patient’s pulse oximetry trace help identify deterioration while their average saturation is still stable. That would give clinicians a reason to examine the pattern of a routine bedside signal alongside its average value.</p>
+        <section id="outcome">
+          <h2>Results</h2>
+          <p>SpO₂ entropy differed significantly between patients with cirrhosis and healthy controls. The timing of oxygen fluctuations captured a difference between the groups that a single saturation reading cannot describe.</p>
+          <p>I also found a significant difference in prognostic model performance between the cirrhosis and sepsis cohorts. A potential use for entropy is to refine estimates of a patient’s risk of deterioration from routine pulse oximetry. The difference in model performance makes it important to validate those estimates separately in each disease.</p>
         </section>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
