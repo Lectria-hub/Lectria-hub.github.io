@@ -203,6 +203,16 @@ article a.dissertation-button:hover { background: var(--accent-hover); color: #f
 .detail-story section + figure { margin-top: 1.25rem; }
 .detail-story h2 { font-size: 1.9rem; margin-bottom: .7rem; }
 .detail-story p { line-height: 1.75; }
+.workflow-figure, #ligand-structures .project-result { margin-top: 1.25rem; }
+.workflow-figure img { height: auto; max-height: none; }
+.project-sources { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.project-sources dl, .project-sources ul { max-width: 78ch; }
+.project-sources dt { margin-top: 1rem; font-weight: 600; }
+.project-sources dd { margin: .25rem 0 0; }
+.project-sources details { margin-top: 1.25rem; border-top: 1px solid var(--rule); }
+.project-sources summary { padding-block: 1rem; color: var(--accent); cursor: pointer; font-weight: 600; }
+.project-sources ul { padding-left: 1.4rem; margin-top: 0; overflow-wrap: anywhere; }
+.project-sources li + li { margin-top: .55rem; }
 .detail-aside { align-self: start; background: var(--cream); border-radius: 10px; padding: 1.45rem; }
 .detail-aside dl, .detail-aside dd { margin: 0; }
 .detail-aside dt { color: var(--muted); font-size: .82rem; }

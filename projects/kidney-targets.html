@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Complement target prioritisation in rare kidney disease · Yanbing Chen</title>
   <meta name="description" content="Assessed the evidence for small-molecule targets in atypical haemolytic uraemic syndrome and C3 glomerulopathy.">
-  <link rel="stylesheet" href="../style.css?v=detail-width-1">
+  <link rel="stylesheet" href="../style.css?v=kidney-workflow-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,15 +20,31 @@
           <p>My first ranking emphasised each gene’s role in disease. That left an important question open. Evidence that an antibody can act on a complement protein tells us little about whether a much smaller molecule can occupy a pocket on that protein. I needed criteria specific to small molecules.</p>
         </section>
         <section id="workflow">
-          <h2>Comparing five complement proteins</h2>
-          <p>I began with ten disease-associated genes. To decide which targets a small molecule might reach, I examined C3, C5 and complement factors B, D and H in detail. For each, I compared ligand-bound structures, quantitative bioactivity measurements and the types of drugs that had reached development.</p>
-          <p>I used Python to connect protein, structure and assay records, and RDKit to group ligands by chemical scaffold. For factor D, for example, I could compare reported activity with a structure showing exactly where a ligand bound.</p>
+          <h2>How I compared the targets</h2>
+          <p>After screening ten disease-associated genes, I compared C3, C5 and complement factors B, D and H. For each protein, I asked where small molecules had been seen binding, which chemical scaffolds had measured activity, and which types of drugs had reached clinical development.</p>
+          <p>I used Python to connect protein, structure and assay records, and RDKit to group ligands by scaffold. I scored each of the three evidence streams from 0 to 4 and weighted them equally. Only directly matched human structures contributed to the structural scores.</p>
+          <figure class="project-result workflow-figure">
+            <a href="../figures/kidney-workflow.png" aria-label="Enlarge the dissertation workflow diagram"><img src="../figures/kidney-workflow.png" width="2100" height="2568" alt="Three parallel assessments of five targets: structural evidence, bioactivity and therapeutic precedent. The final score is 100 times the sum of the three scores divided by 12."></a>
+            <figcaption>Figure 2 from my dissertation. Each branch ends in a score before the three branches are combined. <a href="../figures/kidney-workflow.png">Enlarge the workflow ↗</a></figcaption>
+          </figure>
         </section>
         <section id="outcome">
-          <h2>Why factors D and B ranked highest</h2>
-          <p>Factors D and B had the strongest combined evidence. Both had resolved small-molecule binding sites, quantitative activity data and small molecules already in development or clinical use. C3 and C5 had substantial therapeutic precedent, chiefly from larger molecules. Factor H had the sparsest evidence across the three criteria. The ranking identified D and B as priorities for comparing individual compounds.</p>
+          <h2>Why factors D and B tied for first</h2>
+          <p>Factors D and B each scored 100/100. Factor D had the broadest chemical evidence, with 1,738 distinct compounds in my dataset compared with 92 for factor B. For B, highly active compounds clustered in fewer scaffold families. Both proteins had pockets resolved with small molecules bound and a history of small-molecule drug development.</p>
+          <p>C3 scored 66.7 and C5 scored 58.3. Their therapeutic precedents were substantial, but mainly involved peptides, antibodies or other proteins. Factor H scored 16.7, with just one IC₅₀ record in the dataset. I therefore prioritised D and B for compound-level follow-up. The <a href="../bsc-dissertation.pdf#page=23">full ranking and component scores are in Table 9</a>.</p>
         </section>
-        <figure class="project-result"><a href="../figures/factor-d.webp" aria-label="Open full-size project figure"><img src="../figures/factor-d.webp" alt="J6T in the S1 pocket of complement factor D"></a><figcaption>Complement factor D with J6T bound in the S1 pocket (PDB 6QMR).</figcaption></figure>
+        <section id="ligand-structures">
+          <h2>What the bound ligands showed</h2>
+          <p><strong>Factor D.</strong> Across several inhibitor series, the S1 pocket appeared repeatedly, but its shape varied with the ligand. Some inhibitors occupied a closed, self-inhibited pocket. In structure 6FTZ, a benzylamine ligand contacted Asp189, displacing its interaction with Arg218 and shifting the self-inhibitory loop. In 6QMR, compound 12 retained that binding mode and reached a small adjacent pocket. These structures gave me a concrete reason to consider more than one pocket conformation when comparing compounds.</p>
+          <figure class="project-result"><a href="../figures/factor-d.webp" aria-label="Enlarge the factor D binding site"><img src="../figures/factor-d.webp" alt="Compound 12 (J6T) in the S1 pocket of complement factor D"></a><figcaption>Compound 12 (J6T) bound to factor D. <a href="https://www.rcsb.org/structure/6QMR">PDB 6QMR ↗</a></figcaption></figure>
+          <p><strong>Factor B.</strong> The structural evidence centred on the protease domain of Bb, the catalytic fragment of factor B. In 1RTK, a fragment of the inhibitor BCX583 was covalently attached to the catalytic serine. In 6RAV, the reversible inhibitor iptacopan (LNP023) occupied the protease pocket. Together, these structures showed that the pocket could accommodate inhibitors with different modes of binding.</p>
+          <figure class="project-result"><a href="../figures/factor-b-6rav.png" aria-label="Enlarge the factor B binding site"><img loading="lazy" src="../figures/factor-b-6rav.png" alt="Iptacopan in the factor B protease pocket, from dissertation Figure 5a"></a><figcaption>Iptacopan in the factor B protease domain, from Figure 5a of my dissertation. <a href="https://www.rcsb.org/structure/6RAV">PDB 6RAV ↗</a></figcaption></figure>
+        </section>
+        <section id="next-questions">
+          <h2>What I would test next</h2>
+          <p>I would start with factor D and ask whether the self-inhibitory loop samples different conformations when a reversible inhibitor occupies S1. I would compare replicate molecular dynamics simulations of ligand-free and ligand-bound factor D, tracking the Asp189–Arg218 distance and loop position against the crystal structures. Comparing those patterns with measured inhibition across the same compound series would help identify which contacts merit experimental follow-up.</p>
+          <p>For selectivity, I would first align the protease domains of D and Bb and compare the shape and chemistry of the pockets around their bound ligands. Where those features match, testing the same compounds against both enzymes would show whether the structural resemblance translates into cross-inhibition. C3, C5 and factor H would each need a comparison grounded in their own ligand-binding sites.</p>
+        </section>
       </div>
       <aside class="detail-aside" aria-label="Project summary">
         <dl><dt>Project scope</dt><dd>10 genes screened · 5 proteins compared</dd><dt>Research area</dt><dd>Complement biology and drug discovery</dd></dl>
@@ -36,6 +52,53 @@
         <ul class="detail-links"><li><a href="../bsc-dissertation.pdf">Read the dissertation (PDF) ↗</a></li><li><a href="../kidney-target-prioritisation-slides.pdf">View the project slides (PDF) ↗</a></li></ul>
       </aside>
     </div>
+    <section class="project-sources" id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Data sources and references</h2>
+      <dl>
+        <dt>Sequences and structures</dt>
+        <dd><a href="https://www.uniprot.org/">UniProt</a> supplied canonical sequences. I checked ligand-bound structures in the <a href="https://www.rcsb.org/">Protein Data Bank</a> and inspected protein–ligand contacts with <a href="https://www.ebi.ac.uk/pdbsum/">PDBsum</a>.</dd>
+        <dt>Compounds and bioactivity</dt>
+        <dd>I used <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a> for assay measurements and compound identifiers, <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a> to check compound identities and properties, and <a href="https://www.kegg.jp/">KEGG</a> to supplement missing molecular weights.</dd>
+        <dt>Disease associations and therapeutic precedent</dt>
+        <dd>I used <a href="https://platform.opentargets.org/">Open Targets</a> to identify disease-associated genes, then reviewed drugs, modalities and development phases using Open Targets, <a href="https://go.drugbank.com/">DrugBank</a> and ChEMBL.</dd>
+      </dl>
+      <p><a href="../bsc-dissertation.pdf">Read the full dissertation (PDF)</a> · <a href="../bsc-dissertation.pdf#page=29">Original bibliography (PDF)</a></p>
+      <details><summary>Dissertation references (31)</summary>
+        <ul>
+            <li>Ahmad, Shadab et al. (2025). <a href="https://doi.org/10.1093/nar/gkaf394">The UniProt website API: facilitating programmatic access to protein knowledge</a>.</li>
+            <li>Bogdan, R. G. et al. (Apr. 2025). <a href="https://doi.org/10.3390/jcm14072527">Atypical Hemolytic Uremic Syndrome: A Review of Complement Dysregulation, Genetic Susceptibility and Multiorgan Involvement</a>.</li>
+            <li>Buniello, Annalisa et al. (2025). <a href="https://doi.org/10.1093/nar/gkae1128">Open Targets Platform: facilitating therapeutic hypotheses building in drug discovery</a>.</li>
+            <li>Burley, Stephen K. et al. (2025). <a href="https://doi.org/10.1093/nar/gkae1091">Updated resources for exploring experimentally-determined PDB structures and Computed Structure Models at the RCSB Protein Data Bank</a>.</li>
+            <li>Camacho, Christiam et al. (2009). <a href="https://doi.org/10.1186/1471-2105-10-421">BLAST+: architecture and applications</a>.</li>
+            <li>Chemical Computing Group ULC (2026). Molecular Operating Environment (MOE), 2024.0601.</li>
+            <li>Fredslund, Folmer et al. (July 2008). <a href="https://doi.org/10.1038/ni.1625">Structure of and influence of a tick complement inhibitor on human complement component 5</a>.</li>
+            <li>Giang, J. et al. (Apr. 2018). <a href="https://doi.org/10.3389/fimmu.2018.00639">Complement Activation in Inflammatory Skin Diseases</a>.</li>
+            <li>Google (2026). <a href="https://colab.research.google.com/">Google Colaboratory</a>.</li>
+            <li>Hou, J. et al. (Apr. 2022). <a href="https://doi.org/10.1159/000524552">C3 Glomerulopathy: A Review with Emphasis on Ultrastructural Features</a>.</li>
+            <li>Janssen, Bert J. C. et al. (Oct. 2007). <a href="https://doi.org/10.1074/jbc.M704587200">Structure of compstatin in complex with complement component C3c reveals a new mechanism of complement inhibition</a>.</li>
+            <li>Jendza, Keith et al. (July 2019). <a href="https://doi.org/10.1038/s41589-019-0303-9">A small-molecule inhibitor of C5 complement protein</a>.</li>
+            <li>Kanehisa, Minoru et al. (2021). <a href="https://doi.org/10.1093/nar/gkaa970">KEGG: integrating viruses and cellular organisms</a>.</li>
+            <li>Karki, Rajeshri G. et al. (2019). <a href="https://doi.org/10.1021/acs.jmedchem.9b00271">Design, Synthesis, and Preclinical Characterization of Selective Factor D Inhibitors Targeting the Alternative Complement Pathway</a>.</li>
+            <li>Kim, Sunghwan et al. (2025). <a href="https://doi.org/10.1093/nar/gkae1059">PubChem 2025 update</a>.</li>
+            <li>Knox, Craig et al. (2024). <a href="https://doi.org/10.1093/nar/gkad976">DrugBank 6.0: the DrugBank Knowledgebase for 2024</a>.</li>
+            <li>Kovesdy, Csaba P. (Apr. 2022). <a href="https://doi.org/10.1016/j.kisu.2021.11.003">Epidemiology of chronic kidney disease: an update 2022</a>.</li>
+            <li>Lamers, Christina et al. (2022). <a href="https://doi.org/10.1038/s41467-022-33003-7">Insight into mode-of-action and structural determinants of the compstatin family of clinical complement inhibitors</a>.</li>
+            <li>Landrum, Greg et al. (2026). <a href="https://doi.org/10.5281/zenodo.19250388">rdkit/rdkit: 2026_03_1 (Q1 2026) Release</a>.</li>
+            <li>Laskowski, Roman A. et al. (2022). <a href="https://doi.org/10.1002/pro.4238">PDBsum extras: SARS-CoV-2 and AlphaFold models</a>.</li>
+            <li>Lorthiois, Edwige et al. (2017). <a href="https://doi.org/10.1021/acs.jmedchem.7b00425">Discovery of Highly Potent and Selective Small-Molecule Reversible Factor D Inhibitors Demonstrating Alternative Complement Pathway Inhibition in Vivo</a>.</li>
+            <li>Mainolfi, Nello et al. (2020). <a href="https://doi.org/10.1021/acs.jmedchem.9b01870">Discovery of 4-((2S,4S)-4-Ethoxy-1-((5-methoxy-7-methyl-1H-indol-4-yl)methyl)piperidin-2-yl)benzoic Acid (LNP023), a Factor B Inhibitor Specifically Designed To Be Applicable to Treating a Diverse Array of Complement Mediated Diseases</a>.</li>
+            <li>NovoPro Bioscience (2026). <a href="https://www.novoprolabs.com/tools/smiles-depiction">Generate 2D Images from Molecule SMILES (Smi2SVG)</a>.</li>
+            <li>Ponnuraj, Karthe et al. (2004). <a href="https://doi.org/10.1016/S1097-2765(04)00160-1">Structural Analysis of Engineered Bb Fragment of Complement Factor B: Insights into the Activation Mechanism of the Alternative Pathway C3-Convertase</a>.</li>
+            <li>Python Software Foundation (2026). <a href="https://www.python.org/">Python</a>.</li>
+            <li>RDKit contributors (2026). RDKit: Open-Source Cheminformatics Software.</li>
+            <li>Schubart, A. et al. (2019). <a href="https://doi.org/10.1073/pnas.1820892116">Small-molecule factor B inhibitor for the treatment of complement-mediated diseases</a>.</li>
+            <li>Vulpetti, Anna et al. (2018). <a href="https://doi.org/10.1021/acsmedchemlett.8b00104">Discovery and Design of First Benzylamine-Based Ligands Binding to an Unlocked Conformation of the Complement Factor D</a>.</li>
+            <li>Wong, K. et al. (Mar. 2024). <a href="https://doi.org/10.1016/S0140-6736(23)02843-X">Effects of rare kidney diseases on kidney failure: a longitudinal analysis of the UK National Registry of Rare Kidney Diseases (RaDaR) cohort</a>.</li>
+            <li>Zdrazil, Barbara et al. (2024). <a href="https://doi.org/10.1093/nar/gkad1004">The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods</a>.</li>
+            <li>Zhang, Weihe et al. (2022). <a href="https://doi.org/10.1016/j.bmc.2022.117034">Scaffold hopping via ring opening enables identification of acyclic compounds as new complement Factor D inhibitors</a>.</li>
+        </ul>
+      </details>
+    </section>
   </main>
 </body>
 </html>
