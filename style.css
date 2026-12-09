@@ -150,12 +150,12 @@ article a.dissertation-button:hover { background: var(--accent-hover); color: #f
   .section-nav {
     position: fixed; left: calc(75% + 198px); top: 50%; transform: translateY(-50%);
     flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0;
-    border-left: 1px solid var(--rule); font-size: .86rem;
+    border-left: 1px solid var(--rule); font-size: clamp(1rem, .98vw, 1.16rem);
   }
-  .section-nav a { position: relative; padding: .52rem .5rem .52rem 1.15rem; color: var(--muted); }
+  .section-nav a { position: relative; padding: clamp(.62rem, 1.3vh, 1rem) .25rem clamp(.62rem, 1.3vh, 1rem) 1.35rem; color: var(--muted); }
   .section-nav a::before {
-    content: ""; position: absolute; left: -4px; top: calc(50% - 3.5px);
-    width: 7px; height: 7px; border: 1px solid var(--olive); border-radius: 50%; background: var(--paper);
+    content: ""; position: absolute; left: -5px; top: calc(50% - 4.5px);
+    width: 9px; height: 9px; border: 1px solid var(--olive); border-radius: 50%; background: var(--paper);
   }
   .section-nav a[aria-current="location"] { color: var(--accent-hover); text-decoration: none; font-weight: 650; }
   .section-nav a[aria-current="location"]::before { background: var(--accent); border-color: var(--accent); }
@@ -236,7 +236,7 @@ article a.dissertation-button:hover { background: var(--accent-hover); color: #f
 .primary-action { background: var(--accent); color: white; padding: .55rem 1rem; border-radius: 5px; text-decoration: none; }
 .primary-action:hover { background: var(--accent-hover); color: white; }
 .text-action, .research-links a, .method-nav a { text-decoration: underline; text-underline-offset: .25em; }
-.research-actions + .links { margin-top: .65rem; font-size: .85rem; }
+.research-actions + .links { margin-top: .65rem; font-size: clamp(1.1rem, 1.2vw, 1.3rem); }
 .research-actions + .links a { display: inline-flex; align-items: center; min-height: 44px; }
 .research-row {
   display: grid;
