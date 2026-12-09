@@ -19,16 +19,11 @@
       <li>XGBoost</li>
       <li>Scaffold analysis</li>
     </ul>
-    <nav class="method-nav" aria-label="Sections in this project">
-      <a href="#challenge">The challenge</a>
-      <a href="#pocketxmol-coordinates">PocketXMol coordinates</a>
-      <a href="#workflow">Compound selection</a>
-    </nav>
     <div class="detail-layout">
       <div class="detail-story">
         <section id="challenge">
           <h2>The challenge</h2>
-          <p>Two problems emerged when I inspected the molecules in the pocket. Closely related compounds could receive similar docking scores while making different contacts. In a parallel experiment with PocketXMol, some generated fragments grew into the pocket wall. The first problem affected which compounds I selected. The second led me to change where the model placed new fragments.</p>
+          <p>We had 100 places on the submission list and 1,600 compounds to choose from. Compounds with similar scaffolds often had nearly identical docking scores, even when their predicted contacts differed. I had trained the models on docking results, so their rankings reflected the same uncertainty. To decide which compounds to put forward, I inspected the predicted contacts and weighed ligand efficiency and solubility alongside the score. That helped me choose candidates from different chemical families.</p>
         </section>
         <section id="pocketxmol-coordinates">
           <h2>Setting the PocketXMol growth coordinates</h2>
