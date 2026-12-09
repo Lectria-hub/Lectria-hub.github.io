@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="olive">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthropic × Adaptyv and Changjiang Cup · Yanbing Chen</title>
+  <meta name="description" content="Submitted protein designs and predicted interface scores for the Anthropic × Adaptyv and Changjiang Cup competitions.">
+  <link rel="stylesheet" href="../style.css?v=competition-tables-1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="bar wrap"><a class="signature" href="../index.html#profile">Lectria Chen</a><a href="../index.html#research">← Research Projects</a></div></header>
+  <main class="wrap detail competition-project" id="main">
+    <p class="meta">Protein design competitions · 2026</p>
+    <h1>Anthropic × Adaptyv and Changjiang Cup</h1>
+    <p class="detail-lead">I submitted protein designs for three targets in the Anthropic × Adaptyv competition and six tracks in the Changjiang Cup. I am awaiting competition results. The scores below come from my structure predictions.</p>
+    <ul class="project-skills" aria-label="Skills used in this project"><li>Protein design</li><li>Structure alignment</li><li>Interface assessment</li><li>Candidate selection</li></ul>
+    <section aria-labelledby="anthropic">
+      <h2 id="anthropic">Anthropic × Adaptyv</h2>
+      <p>For GLP-1R, I aligned my designs with the receptor bound to its native hormone. C001 had the higher AlphaFold 3 score, but C038 reached deeper into the pocket. I included both in my first submission. For TfR1 and KRAS G12D, changing the receptor assembly or peptide gave me a way to check what each score actually captured.</p>
+      <table class="competition-results">
+        <caption>Predicted interface confidence (ipTM) for selected designs</caption>
+        <thead><tr><th scope="col">Target</th><th scope="col">Design or comparison</th><th scope="col">Predicted score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GLP-1R</th><td>C001 and C038, first submission</td><td>AlphaFold 3: 0.87 and 0.79, respectively</td></tr>
+          <tr><th scope="row">Transferrin receptor 1 (TfR1)</th><td>Three early designs checked against one human receptor subunit and the full dimer</td><td>Single subunit: 0.84–0.87. Full dimer: 0.21–0.23.</td></tr>
+          <tr><th scope="row">KRAS G12D peptide–HLA</th><td>Design 3205, binder–HLA interface. Three AlphaFold 3 seeds per condition.</td><td>Mutant peptide: 0.94–0.95. Wild-type peptide: 0.31–0.34. No peptide: 0.25–0.28.</td></tr>
+        </tbody>
+      </table>
+      <p>For design 3205, Boltz-2 also scored the peptide-free HLA interface highly (0.87–0.92). Whether the binder recognises the mutant peptide selectively remains an experimental question.</p>
+      <figure class="project-result"><a href="../figures/glp1r-pose-comparison.webp" aria-label="Open the GLP-1R pose comparison"><img loading="lazy" src="../figures/glp1r-pose-comparison.webp" alt="C001 near the GLP-1R pocket entrance and C038 deeper in the pocket, superimposed on native GLP-1"></a><figcaption>My two GLP-1R designs in plum, aligned to the same experimental receptor–hormone complex. <a href="https://www.rcsb.org/structure/6X18">PDB 6X18 ↗</a></figcaption></figure>
+      <p><a href="https://proteinbase.com/competitions/anthropic-adaptyv-2026">Official Anthropic × Adaptyv competition ↗</a></p>
+    </section>
+    <section aria-labelledby="changjiang">
+      <h2 id="changjiang">Changjiang Cup</h2>
+      <p>I ranked designs within each target. For each of the six tracks, I have shown the first candidate on my final Top 20 list. I compared its single-run ESMFold2 ipSAE score with the median across repeat predictions to see how consistently the model placed the interface.</p>
+      <table class="competition-results numeric">
+        <caption>One design per submitted track · local ESMFold2 predictions</caption>
+        <thead><tr><th scope="col">Target</th><th scope="col">Single-run ipSAE</th><th scope="col">Repeat median</th><th scope="col">Repeat seeds</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EGFR</th><td>0.768</td><td>0.761</td><td>3</td></tr>
+          <tr><th scope="row">TNF-α</th><td>0.677</td><td>0.650</td><td>3</td></tr>
+          <tr><th scope="row">GLP-1R</th><td>0.714</td><td>0.700</td><td>6</td></tr>
+          <tr><th scope="row">TL1A</th><td>0.813</td><td>0.831</td><td>3</td></tr>
+          <tr><th scope="row">TNFR1</th><td>0.836</td><td>0.827</td><td>3</td></tr>
+          <tr><th scope="row">IL-7Rα</th><td>0.871</td><td>0.865</td><td>5</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://aiprotein.sjtu.edu.cn/?lang=en">Official Changjiang Cup competition and scoring rules ↗</a></p>
+    </section>
+  </main>
+</body>
+</html>

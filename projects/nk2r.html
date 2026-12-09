@@ -12,7 +12,7 @@
   <main class="wrap detail" id="main">
     <p class="meta">NK2R nanobody design competition · Angelpro collaboration</p>
     <h1>Structure-guided nanobody design for NK2R</h1>
-    <p class="detail-lead">In a collaboration with Angelpro, I designed single-domain antibodies (VHHs) to engage the extracellular pocket of the neurokinin 2 receptor (NK2R). We wanted to identify candidates worth testing for receptor activation.</p>
+    <p class="detail-lead">In collaboration with AngelPro, I designed a parent nanobody for the extracellular pocket of the neurokinin 2 receptor (NK2R). I assessed 176 candidates to find poses that could reach the pocket on a cell membrane. Five of my ten submissions were selected for experimental testing.</p>
     <ul class="project-skills" aria-label="Skills used in this project">
       <li>VHH design</li>
       <li>Structure alignment</li>
@@ -22,17 +22,17 @@
     <div class="detail-layout">
       <div class="detail-story">
         <section id="challenge">
-          <h2>The challenge</h2>
-          <p>My starting design, M2, placed one antibody loop in the extracellular pocket and the rest of the nanobody above the membrane. Our team explored variants around that pose. Across more than 30 design rounds, I compared 176 candidates. The competition used buried surface area for ranking. When I inspected the highest-scoring poses, some of the largest interfaces came from nanobodies that wrapped around the receptor into space normally occupied by membrane lipids.</p>
+          <h2>Could the nanobody reach the pocket?</h2>
+          <p>In my parent design, M2, the CDR3 loop extended into the receptor pocket while the body of the nanobody sat above the membrane. Across more than 30 design rounds, I saw a problem with ranking candidates by buried surface area. Some of the largest predicted interfaces wrapped around the side of NK2R, where the membrane would occupy the same space.</p>
         </section>
         <section id="workflow">
-          <h2>Checking the pose against the receptor and membrane</h2>
-          <p>I aligned predictions from AlphaFold 3, Boltz-2 and RoseTTAFold3 on NK2R to see whether the same loop reached the same pocket. I repeated predictions with different random seeds and sequence alignments, then examined the receptor with modelled surface glycans and in its Gαq-bound conformation. Some poses that persisted across predictions were still physically blocked in those models.</p>
+          <h2>How I chose candidates for testing</h2>
+          <p>I asked two questions of each promising design. First, did the same loop reach the same pocket when I changed the random seed, sequence alignment or prediction model? I aligned structures from AlphaFold 3, Boltz-2 and RoseTTAFold3 to compare their poses. Second, was there still room for the nanobody when I included surface glycans and examined the Gαq-bound receptor? This check ruled out poses that several predictions agreed on.</p>
         </section>
         <figure class="project-result"><a href="../figures/nk2r-design.webp" aria-label="Open full-size project figure"><img src="../figures/nk2r-design.webp" alt="Predicted NK2R–nanobody complex"></a><figcaption>AlphaFold 3 model of design R27_09 (seed 1901). The designed nanobody is shown in plum and NK2R in blue-grey. The view shows the two proteins at the predicted interface.</figcaption></figure>
         <section id="outcome">
           <h2>Candidates selected for testing</h2>
-          <p>Five of the ten candidates I submitted were selected for experimental testing. Their predicted VHH–receptor interface confidence scores (ipTM) ranged from 0.78 to 0.81. Binding and receptor activation remain open experimental questions. The figure below shows the M2 parent design used to develop variants.</p>
+          <p>The five candidates selected for testing had predicted nanobody–NK2R interface confidence scores (ipTM) of 0.78–0.81. I am awaiting experimental results on these candidates. M2, shown below, was the parent design from which I explored variants.</p>
         </section>
         <figure class="project-result" id="m2-parent">
           <a href="../figures/nk2r-m2-parent.png" aria-label="Open the full-size M2 parent design figure"><img src="../figures/nk2r-m2-parent.png" alt="Predicted M2 nanobody pose in blue against NK2R in grey, with the CDR3 loop highlighted in orange."></a>

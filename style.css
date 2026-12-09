@@ -297,3 +297,16 @@ article a.dissertation-button:hover { background: var(--accent-hover); color: #f
   .research-actions a:hover span { transform: translateY(2px); }
   .research-actions a:active { transform: scale(.98); }
 }
+.competition-project > section { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+.competition-project section > p { max-width: 80ch; margin-top: .8rem; }
+.competition-project .project-result { max-width: 45rem; margin: 1.25rem 0; }
+.competition-project .project-result img { max-height: none; }
+.competition-results { width: 100%; margin: 1.3rem 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.competition-results caption { text-align: left; font-size: .9rem; color: var(--muted); margin-bottom: .5rem; }
+.competition-results th, .competition-results td { padding: .6rem .45rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.competition-results thead { background: var(--cream); }
+.competition-results.numeric :is(td, th):not(:first-child) { text-align: right; }
+@media (max-width: 600px) {
+  .competition-results { font-size: .85rem; line-height: 1.45; }
+  .competition-results th, .competition-results td { padding: .5rem .25rem; }
+}
