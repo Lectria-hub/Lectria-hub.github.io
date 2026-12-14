@@ -33,7 +33,8 @@ nav a[aria-current="location"] { text-decoration: underline; text-decoration-thi
 .bar a, .links a, figcaption a, article a, footer a { text-decoration: none; }
 .bar a:hover, .links a:hover, figcaption a:hover, article a:hover, footer a:hover { text-decoration: underline; }
 nav, .links { gap: clamp(1rem, 3vw, 2.3rem); font-size: .94rem; }
-.intro { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 1.5rem 7%; padding-block: clamp(3rem, 7vw, 6rem) 2rem; }
+.intro { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 1.5rem 7%; padding-block: clamp(1.5rem, 3.5vw, 3rem) 2rem; }
+.intro h1 { font-size: clamp(3.125rem, 5.9vw, 5.5rem); }
 .profile-update {
   grid-column: 1 / -1;
   display: grid;
