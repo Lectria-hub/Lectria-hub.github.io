@@ -45,9 +45,12 @@ nav, .links { gap: clamp(1rem, 3vw, 2.3rem); font-size: .94rem; }
   border-radius: 5px;
   line-height: 1.5;
 }
+.profile-update .meta { grid-column: 1 / -1; }
 .update-heading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+.update-heading ~ .update-heading { border-top: 1px solid var(--olive); padding-top: .9rem; }
+.update-heading > span { color: var(--cream); font-size: .9rem; }
 .profile-update .meta, .profile-update a:hover { color: var(--pistachio); }
-.profile-update a { color: inherit; font-size: .94rem; }
+.profile-update a { color: inherit; font-size: .94rem; text-wrap: balance; }
 .profile-update a:focus-visible { outline-color: var(--paper); }
 .profile-update strong { display: block; margin-bottom: .2rem; font-size: 1.1rem; text-wrap: balance; }
 .profile-update > p { padding-right: 1.5rem; text-wrap: pretty; }
@@ -56,6 +59,10 @@ nav, .links { gap: clamp(1rem, 3vw, 2.3rem); font-size: .94rem; }
   .profile-update { grid-template-columns: 1fr; }
   .profile-update > p { padding: 0; }
   .profile-update > p + p { border-left: 0; border-top: 1px solid var(--olive); padding: .85rem 0 0; }
+}
+@media (max-width: 450px) {
+  .profile-update .metric-separator { display: none; }
+  .profile-update .interface-area { display: block; }
 }
 @media (min-width: 741px) {
   .intro > figure { grid-area: 1 / 2; }
