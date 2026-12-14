@@ -33,7 +33,12 @@ nav a[aria-current="location"] { text-decoration: underline; text-decoration-thi
 .bar a, .links a, figcaption a, article a, footer a { text-decoration: none; }
 .bar a:hover, .links a:hover, figcaption a:hover, article a:hover, footer a:hover { text-decoration: underline; }
 nav, .links { gap: clamp(1rem, 3vw, 2.3rem); font-size: .94rem; }
-.intro { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 7%; padding-block: clamp(3rem, 7vw, 6rem); }
+.intro { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 1.5rem 7%; padding-block: clamp(3rem, 7vw, 6rem) 2rem; }
+.profile-update { grid-column: 1 / -1; border-left: 3px solid var(--olive); padding-left: 1rem; }
+.profile-update .meta { margin-bottom: .22rem; }
+@media (min-width: 741px) {
+  .intro > figure { grid-area: 1 / 2; }
+}
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.13; }
 h1 { margin-top: .4rem; font-size: clamp(3.55rem, 6.7vw, 6.2rem); letter-spacing: -.065em; }
