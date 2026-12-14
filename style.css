@@ -34,8 +34,29 @@ nav a[aria-current="location"] { text-decoration: underline; text-decoration-thi
 .bar a:hover, .links a:hover, figcaption a:hover, article a:hover, footer a:hover { text-decoration: underline; }
 nav, .links { gap: clamp(1rem, 3vw, 2.3rem); font-size: .94rem; }
 .intro { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 1.5rem 7%; padding-block: clamp(3rem, 7vw, 6rem) 2rem; }
-.profile-update { grid-column: 1 / -1; border-left: 3px solid var(--olive); padding-left: 1rem; }
-.profile-update .meta { margin-bottom: .22rem; }
+.profile-update {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .85rem 0;
+  padding: 1.15rem clamp(1rem, 2vw, 1.6rem);
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 5px;
+  line-height: 1.5;
+}
+.update-heading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+.profile-update .meta, .profile-update a:hover { color: var(--pistachio); }
+.profile-update a { color: inherit; font-size: .94rem; }
+.profile-update a:focus-visible { outline-color: var(--paper); }
+.profile-update strong { display: block; margin-bottom: .2rem; font-size: 1.1rem; text-wrap: balance; }
+.profile-update > p { padding-right: 1.5rem; text-wrap: pretty; }
+.profile-update > p + p { border-left: 1px solid var(--olive); padding: 0 0 0 1.5rem; }
+@media (max-width: 850px) {
+  .profile-update { grid-template-columns: 1fr; }
+  .profile-update > p { padding: 0; }
+  .profile-update > p + p { border-left: 0; border-top: 1px solid var(--olive); padding: .85rem 0 0; }
+}
 @media (min-width: 741px) {
   .intro > figure { grid-area: 1 / 2; }
 }
